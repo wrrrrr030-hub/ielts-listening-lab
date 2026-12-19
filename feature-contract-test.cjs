@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),{createFeatureRegistry}=require('./src/shared/feature-registry.js');
+const reg=createFeatureRegistry(),events=[];
+reg.route('review',r=>'review:'+r);reg.route('practice',r=>'practice:'+r);reg.action('practice:answer',id=>events.push(id));
+reg.before(()=>events.push('before'));reg.after(()=>events.push('after'));reg.runBefore('practice');reg.dispatch('practice:answer','fixture');reg.runAfter('practice');
+assert.equal(reg.render('review','review/question/fixture'),'review:review/question/fixture');assert.equal(reg.render('other','other'),undefined);
+assert.deepEqual(events,['before','fixture','after']);assert.throws(()=>reg.route('review',()=>''),/Duplicate/);assert.throws(()=>reg.action('practice:answer',()=>''),/Duplicate/);
+assert.deepEqual(reg.routeNames(),['review','practice']);
+console.log('PASS isolated feature registry, action/route ownership and lifecycle order');
+const vm=require('node:vm'),fs=require('node:fs');
+const ctx=vm.createContext({registerActions:()=>{},E:v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')});
+vm.runInContext(fs.readFileSync('src/shared/ui.js','utf8'),ctx);
+assert.match(vm.runInContext("head('<title>','description')",ctx),/&lt;title>/);
+assert.match(vm.runInContext("badge('待复盘')",ctx),/待复盘/);
+assert.match(vm.runInContext(`btn("Go","select",'a"b')`,ctx),/data-id="a&quot;b"/);
+console.log('PASS reusable UI primitives in an isolated VM, without database or browser');
