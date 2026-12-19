@@ -19,6 +19,7 @@ jobs:
         run: |
           find src -name "*.js" -exec node --check {} \;
           node architecture-test.cjs
+          node feature-contract-test.cjs
           node --check engine-v2.js
           node test.js
           node acceptance-test.cjs

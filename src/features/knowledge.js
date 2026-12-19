@@ -64,3 +64,8 @@ if(confirm('切换归档状态？历史记录保留。'))tx(s=>{const [k,x]=id.s
 return render();
 }
 });
+
+for(const root of Object.keys(knowledgeMap))registerRoute(root,r=>{
+ const tabs='<div class="inline knowledge-tabs" style="margin-bottom:12px">'+Object.entries(knowledgeMap).map(([p,a])=>link(a[1],p,p===root?'badge blue':'badge')).join('')+'</div>';
+ const id=r.split('/')[2];return tabs+(id?knowledgeDetail(root,id):knowledgePage(root))
+});

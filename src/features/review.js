@@ -67,3 +67,7 @@ tx(s=>L.item(s,'reviewSessions',id).status='结束');
 return render();
 }
 });
+
+registerRoute('review',r=>{let id=r.split('/')[2];return r.includes('/question/')?(r.endsWith('/workspace')?workspace(L.item(db,'questions',id)):questionDetail(L.item(db,'questions',id))):reviewsPage()});
+featureRegistry.before(()=>clearTimeout(autosave));
+featureRegistry.after(()=>bindWorkspace());

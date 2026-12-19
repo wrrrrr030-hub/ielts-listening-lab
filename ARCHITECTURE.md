@@ -53,3 +53,6 @@ Initial local checks: 12 core, 25 domain, 10 AI-import, 8 template routes, actio
 1. Extract the stable domain API into focused repository, review, knowledge and scheduling internals, preserving its Node and browser interfaces. Add characterization tests before each move.
 2. Convert legacy shared globals to explicit feature context/interfaces, one feature at a time; route registration and CSS ownership can be made stricter after UI regression checks.
 3. Test on real desktop/mobile Safari/Chrome with a synthetic copy before release. No functional redesign during structural refactoring.
+
+## Second-stage feature contracts
+src/shared/feature-registry.js owns unique route/action registration and before/after render lifecycle hooks. Feature files register their own renderers and lifecycle; router.js only orchestrates. Existing shared UI and engine-v2.js remain authoritative. Run node feature-contract-test.cjs for isolated registries and shared component tests without storage/DOM, alongside all prior QA. Classic shared state remains for compatibility; this is incremental isolation, not a database or schema rewrite.

@@ -7,3 +7,5 @@ function todayPage(){const q=pending(),due=L.due(db),s=activeSession(),plan=L.pl
  card(section('知识沉淀')+[['同义替换','relations','knowledge/paraphrase','paraphrase'],['干扰项案例','traps','knowledge/distractors','distractors'],['语音卡点','sounds','knowledge/sound','sound']].map(x=>'<div class="rowline"><div class="inline">'+icon(x[3])+' '+link(x[0],x[2])+'</div><strong>'+count(x[1])+'</strong></div>').join(''))+
  card(section('学习建议')+'<p class="muted small">'+(q.length?'先完成待复盘错题，再进行当天的到期训练。':due.length?'从最早到期任务开始，不必一次完成全部。':'积累真实复盘记录后，这里将给出基于数据的建议。')+'</p>'+link('调整每日训练上限','settings','small'))+'</div></div>';return body}
 function weekChart(){let vals=Array.from({length:7},(_,i)=>{let d=L.today(i-6);return {d,n:db.tables.events.filter(x=>x.localDate===d&&['REVIEW_COMPLETED','PRACTICE_COMPLETED','SHADOWING_LOGGED'].includes(x.type)).length}});const max=Math.max(1,...vals.map(x=>x.n));return '<div class="week">'+vals.map(x=>'<div title="'+x.d+'：'+x.n+' 次"><span class="caption">'+x.n+'</span><div class="week-bar"><span style="height:'+x.n/max*100+'%"></span></div><small>'+x.d.slice(5)+'</small></div>').join('')+'</div>'}
+
+registerRoute('today',()=>todayPage());

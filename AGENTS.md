@@ -6,3 +6,5 @@ Read ARCHITECTURE.md before editing. This is a free, local-first, plain HTML/CSS
 - Keep index paths relative and no paid/runtime build dependencies. CSS order is intentional; feature selectors should be scoped.
 - Before a PR, run architecture-test.cjs, test.js, acceptance-test.cjs, ai-test.cjs, render-test.cjs, performance-test.cjs and the browser test. Describe exact files touched, regressions tested and remaining limits. Avoid unrelated reformatting.
 - Do not publish or merge a large refactor or data migration until validation is complete and approved.
+
+For isolated second-stage registry/component tests run node feature-contract-test.cjs.

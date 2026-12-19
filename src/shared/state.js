@@ -18,7 +18,8 @@ const pending=()=>activeQuestions().filter(q=>['待复盘','复盘中','待补�
 const activeSession=()=>db.tables.sessions.find(x=>['进行中','暂停'].includes(x.status));
 const sessionReview=()=>db.tables.reviewSessions.find(x=>['进行中','暂停'].includes(x.status));
 
-// Central registry: feature modules own their actions. Duplicate IDs fail early.
-const featureActions = Object.create(null);
-function registerActions(handlers){for(const [name,handler] of Object.entries(handlers)){if(Object.hasOwn(featureActions,name))throw Error("Duplicate action: "+name);featureActions[name]=handler}}
-function action(a,id){return featureActions[a]?.(id)}
+// Shared registry holds only dispatch contracts; each feature owns its routes, hooks and actions.
+const featureRegistry=createFeatureRegistry();
+function registerActions(handlers){for(const [name,handler] of Object.entries(handlers))featureRegistry.action(name,handler)}
+function registerRoute(name,render){featureRegistry.route(name,render)}
+function action(a,id){return featureRegistry.dispatch(a,id)}

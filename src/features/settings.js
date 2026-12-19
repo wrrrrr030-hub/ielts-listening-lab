@@ -33,3 +33,8 @@ return clearDataDialog();
 return migratePreview()
 }
 });
+
+registerRoute('settings',()=>settings());
+featureRegistry.after(()=>{if($('#theme-pref'))$('#theme-pref').value=db.prefs.theme;
+ if($('#import-file'))$('#import-file').onchange=async e=>{const file=e.target.files[0];if(file)try{if(file.size>10*1024*1024)throw Error('文件超限');importPreview(await file.text())}catch(err){toast(err.message)}};
+});

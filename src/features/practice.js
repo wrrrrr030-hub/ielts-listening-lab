@@ -52,3 +52,8 @@ revealed=null;
 return render();
 }
 });
+
+registerRoute('practice',r=>{const id=r.split('/')[2];return id?focusPage(L.item(db,'sessions',id)):practicePage()});
+featureRegistry.after(r=>{const f=$('#practice-form');if(f)f.onsubmit=e=>{e.preventDefault();run(()=>{const vals=new FormData(f).getAll('answer'),pairs=[...f.querySelectorAll('[data-pair]')];if(!vals.length||vals.some(v=>!v.trim()))throw Error('请选择或输入答案');const value=pairs.length?pairs.map((p,i)=>p.dataset.pair+'=>'+vals[i]).join('\n'):vals.join(',');tx(s=>L.answer(s,r.split('/')[2],value));render()})};
+ if(f)f.addEventListener('input',()=>{const vals=new FormData(f).getAll('answer');run(()=>tx(s=>{let x=L.item(s,'sessions',r.split('/')[2]);(x.drafts||={})[x.cursor]=vals}))});
+});
