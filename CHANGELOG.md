@@ -10,3 +10,8 @@
 - Compact capture form, per-type inputs, editable knowledge, concept split/merge, source previews, archived filters, structured matching, persistent training draft/reveal, and independent-context learning.
 - Added daily plan limit, advanced search, previous backup snapshot, safe clear, and wider engine/browser acceptance suite.
 - Local browser verified complete capture-to-training path, draft/reveal restoration and dark mode; release remains gated by outstanding acceptance.
+
+## 2.0.0 — 2026-12-19
+- 通过 GitHub CI 第三轮：12 核心测试、25 领域测试、8 渲染测试，Chromium 核心路径与 96 主题/视口/页面检查。
+- 正式 Pages 发布获用户确认；延期真实手机与目标用户体验等验收。详见 README 的发布验收边界。未宣称 PRD P0 全量通过。
+- V1 数据键继续保留；不修改 Spellbook 或其他仓库。
