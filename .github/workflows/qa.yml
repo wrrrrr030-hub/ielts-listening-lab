@@ -1,0 +1,38 @@
+name: Listening Lab QA
+on:
+  push:
+    branches: [v2-prd-v1.1, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Core and template tests
+        run: |
+          node --check app.js
+          node --check engine.js
+          node test.js
+          node acceptance-test.cjs
+          node render-test.cjs
+      - name: Install free development browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.52.0
+          npx playwright install --with-deps chromium
+      - name: Browser and responsive tests
+        run: |
+          python3 -m http.server 8766 & 
+          node browser-test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-screenshots
+          path: /tmp/lab-v2-*.png
+          if-no-files-found: ignore
