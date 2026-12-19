@@ -17,7 +17,8 @@ jobs:
           node-version: '22'
       - name: Core and template tests
         run: |
-          node --check app-v2.1.js
+          find src -name "*.js" -exec node --check {} \;
+          node architecture-test.cjs
           node --check engine-v2.js
           node test.js
           node acceptance-test.cjs
