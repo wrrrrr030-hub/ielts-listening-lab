@@ -1,6 +1,5 @@
 # IELTS Listening Lab 2.0
 
-免费、原生 HTML/CSS/JavaScript、本地优先的 IELTS 听力复盘工作台。无需账户、付费服务、后端或运行时依赖。独立于 Spellbook。
 
 **在线地址：** https://wrrrrr030-hub.github.io/ielts-listening-lab/
 
