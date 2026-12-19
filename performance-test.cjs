@@ -1,0 +1,5 @@
+const L=require('./engine.js'),{performance}=require('node:perf_hooks');const s=L.empty();
+for(let i=0;i<1000;i++){let id='q-'+i;s.tables.questions.push({id,stem:'Synthetic '+i,correctAnswer:'answer',myAnswer:'wrong',section:'p1',questionType:'填空',options:[],errorCount:1});s.tables.reviews.push({id:'rv-'+i,questionId:id,status:'待复盘',step:1})}
+for(let i=0;i<5000;i++){const id='c-'+i,a='a-'+i,b='b-'+i;s.tables.concepts.push({id,label:'synthetic '+i});s.tables.expressions.push({id:a,conceptId:id,text:'a '+i},{id:b,conceptId:id,text:'b '+i});s.tables.relations.push({id:'r-'+i,conceptId:id,cueExpressionId:a,audioExpressionId:b,confirmed:false})}
+for(let i=0;i<10000;i++)s.tables.events.push({id:'e-'+i,commandId:'cmd-'+i,type:'QUESTION_CREATED',entityId:'q-'+(i%1000),localDate:L.today()});
+const samples=[];for(let i=0;i<20;i++){const t=performance.now();L.validate(s);samples.push(performance.now()-t)}samples.sort((a,b)=>a-b);console.log('Schema validation, synthetic 1k questions/5k relations/10k events P95:',samples[18].toFixed(1),'ms; JSON bytes:',Buffer.byteLength(JSON.stringify(s)));
