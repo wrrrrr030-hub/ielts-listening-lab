@@ -56,3 +56,6 @@ Initial local checks: 12 core, 25 domain, 10 AI-import, 8 template routes, actio
 
 ## Second-stage feature contracts
 src/shared/feature-registry.js owns unique route/action registration and before/after render lifecycle hooks. Feature files register their own renderers and lifecycle; router.js only orchestrates. Existing shared UI and engine-v2.js remain authoritative. Run node feature-contract-test.cjs for isolated registries and shared component tests without storage/DOM, alongside all prior QA. Classic shared state remains for compatibility; this is incremental isolation, not a database or schema rewrite.
+
+## Release compatibility
+The exact previous app-v2.1.js and style-v2.1.css blobs are retained solely for old cached HTML during the rollout. The current index never loads them: make all future changes in src/ and styles/. CI runs a synthetic same-origin previous-runtime/current-runtime transition, checking that an unfinished review survives and a stale tab cannot overwrite newer work. The fixture HTML is the previous public app shell, not learning data.

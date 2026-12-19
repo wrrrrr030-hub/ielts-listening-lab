@@ -25,6 +25,7 @@ jobs:
           node acceptance-test.cjs
           node ai-test.cjs
           node render-test.cjs
+          node performance-test.cjs
       - name: Install free development browser
         run: |
           npm install --no-save --no-package-lock playwright@1.52.0
@@ -33,6 +34,7 @@ jobs:
         run: |
           python3 -m http.server 8766 & 
           node browser-test.cjs
+          node tests/upgrade-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

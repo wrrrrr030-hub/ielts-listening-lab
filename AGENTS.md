@@ -8,3 +8,5 @@ Read ARCHITECTURE.md before editing. This is a free, local-first, plain HTML/CSS
 - Do not publish or merge a large refactor or data migration until validation is complete and approved.
 
 For isolated second-stage registry/component tests run node feature-contract-test.cjs.
+
+Do not edit app-v2.1.js or style-v2.1.css: exact pre-refactor assets retained for old cached index.html only. Use tests/upgrade-browser.cjs to verify rolling-release compatibility.
