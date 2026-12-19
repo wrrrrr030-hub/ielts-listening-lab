@@ -1,20 +1,21 @@
-# IELTS Listening Lab
+# IELTS Listening Lab 2.0 — PRD V1.1 development preview
 
-定点错题复盘工作台。使用原生 HTML/CSS/JavaScript，无后端、无依赖、无付费 API。
+Native HTML/CSS/JS, no build step, no external runtime dependency or network API. This branch is not an approved production release.
 
-[打开网站](https://wrrrrr030-hub.github.io/ielts-listening-lab/)
+## Run locally
+Download the branch, then open a terminal in the extracted repository:
+```sh
+python3 -m http.server 8766
+```
+Open http://localhost:8766. For tests: `node test.js`. Optional Playwright: install Playwright and its Chromium browser, start the local server, then `node browser-test.cjs` (CHROMIUM_PATH override optional).
 
-## 使用
-1. 在外部练习平台完成听力，录入错题的题干、答案、归因及必要原句，不存整段听力。
-2. 按归因、定点精听、三要素、跟读、复测五步复盘。替换/套路可以从卡片生成或复用。
-3. 标记完成后当天进入复测。首次正确次日再复测，连续两次正确即掌握，错误返回待复盘。
-4. 定期在数据维护页导出 JSON，换设备时手动导入；合并保留已有条目与较大累计错次。
+## Design and features
+Eight modules share a responsive shell, brand tokens, component states and six page layouts. Light/dark/system settings apply across pages. The app implements fast capture, duplicate confirmation, review sessions, five-step workspace, confirmed semantic relations, distractor evidence, sound annotation and logs, unified scheduled and self-selected practice, and actual count-based insights. Original audio is not bundled. Open semantic answers are self-assessed; spelling-only errors remain external.
 
-## 隐私
-数据位于当前浏览器 localStorage（独立键 ielts-listening-lab:v1）；无学习数据网络请求。网站源码公开但不含学习数据。清理浏览器或无痕模式可能丢失本地记录，及时备份。导入文件必须是本工具 V1 备份，先校验，再确认；覆盖前下载当前备份。重复导入不会增加错误计数。旧 Spellbook 仓库及数据不受影响。按照最新需求，不提供拼写库/拼写测试/旧数据迁移；仅保留拼写错因标签，并标记为外部处理。
+## Data safety
+V1 source audit: core.js and app.js from main at c2e4d67. Original key `ielts-listening-lab:v1`, with cards, synonyms, traps, shadowing, reviews. V2 uses `ielts-listening-lab:v2`; it reads V1 only for explicit preview/migration, preserves full original JSON under legacyBaseline, and does not overwrite V1. Existing IDs and historical counts preserved. V1 mastery is historical, not V2 mastery. Import merge stops on same-ID field conflicts rather than silently losing data. Backup generation does not guarantee a successful disk download. LocalStorage is not encrypted; export backups. No Spellbook storage access or code, no learning records in repository.
+ 
+## Release gates
+Node syntax and 12 synthetic engine tests pass. Browser regression was attempted but the environment lacks a usable Chromium executable. The browser test script is included; real screenshots, viewport and interaction checks must be run before release. Not all 32 PRD acceptance cases are verified, and the 45-second entry target is unmeasured.
 
-## 开发
-直接打开 index.html，或在仓库根目录运行 `python3 -m http.server 8000`。运行 `node test.js` 验证核心逻辑。无需构建。GitHub Pages 从 main 分支根目录部署。
-
-## 说明与边界
-本版本为可运行的本地 MVP。OCR、CSV 批量导入、平台同步、整篇录音、云端账号、AI 解析不实现。复测采用大小写/空白归一后的严格答案匹配，不做 AI 语义判断。板块统计只有错题分布，不掌握总题量，无法估算考试正确率。复测到期间隔为当天/次日。拼写类不进入理解复测。
+Remaining PRD gaps: full structured matching/map answers, complete edit/merge/split workflow for knowledge concepts and legacy entries, true independent-context transfer evaluation, advanced filters/sort/view memory, frozen daily plan, complete persisted answer drafts/reveal state and comprehensive cross-tab/rollback checks, visual/AT/real-device testing, complete component and event contracts. Do not use this branch as production until these gates close. No changes to main or Pages.

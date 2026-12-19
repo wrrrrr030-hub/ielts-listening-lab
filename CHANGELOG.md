@@ -1,6 +1,8 @@
 # Changelog
+## 2.0.0-alpha.1 — 2026-12-19
+- New unified editorial learning studio shell, light/dark/system tokens, responsive navigation and shared components.
+- Added review workspace, session capture, semantic relations, distractor cases, sound points, unified practice and evidence-based statistics.
+- Added isolated schema v2 with explicit migration preview and original snapshot preservation, validated JSON imports, revision-checked commits.
+- 12 synthetic core tests pass; actual browser and full PRD acceptance are not yet verified. Development branch only.
 ## 1.0.0
-- 新建独立 Listening Lab：复盘卡录入、列表筛选、五步详情、精听跟读、同义替换与干扰套路、到期复测、统计及备份。
-- 支持本地 JSON 合并/覆盖、主题切换及响应式布局。
-- 根据最新需求移除 Spellbook 集成；旧项目保持不变。
-- 核心逻辑测试采用 Node.js assert，不引入运行时依赖。
+- Previous standalone listening review MVP.
