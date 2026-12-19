@@ -17,10 +17,11 @@ jobs:
           node-version: '22'
       - name: Core and template tests
         run: |
-          node --check app-v2.js
+          node --check app-v2.1.js
           node --check engine-v2.js
           node test.js
           node acceptance-test.cjs
+          node ai-test.cjs
           node render-test.cjs
       - name: Install free development browser
         run: |
