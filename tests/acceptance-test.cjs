@@ -1,5 +1,5 @@
 'use strict';
-const L=require('./engine-v2.js'),assert=require('node:assert/strict');
+const L=require('../engine-v2.js'),assert=require('node:assert/strict');
 let n=0;const test=(id,name,fn)=>{fn();console.log('PASS',id,name);n++};
 const q=(i=1,type='填空')=>({stem:'Synthetic question '+i,section:'p1',questionType:type,sourceBook:'Synthetic fixture',questionNo:String(i),myAnswer:'hall',correctAnswer:'room',options:[]});
 const ready=(s,i=1)=>{const x=L.capture(s,q(i));Object.assign(L.review(s,x.id),{mainError:L.errors[0],answerSentence:'The room is ready.',locatingWord:'room'});L.complete(s,x.id);return x};

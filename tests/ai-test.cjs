@@ -1,5 +1,5 @@
 'use strict';
-const L=require('./engine-v2.js'),A=require('./ai-import.js'),assert=require('node:assert/strict');
+const L=require('../engine-v2.js'),A=require('../ai-import.js'),assert=require('node:assert/strict');
 let n=0;const test=(name,fn)=>{fn();console.log('PASS AI '+name);n++};
 const data=()=>L.clone(A.example),parse=x=>A.parse(JSON.stringify(x),L);
 test('prompt syncs format and all enums',()=>{const p=A.prompt(L);assert(p.includes(A.FORMAT));for(const v of [...L.types,...L.errors,...L.categories])assert(p.includes(v));assert(p.includes('未作答'));assert(p.includes('潜在'))});

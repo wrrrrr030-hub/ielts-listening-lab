@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),{createFeatureRegistry}=require('./src/shared/feature-registry.js');
+const assert=require('node:assert/strict'),{createFeatureRegistry}=require('../src/shared/feature-registry.js');
 const reg=createFeatureRegistry(),events=[];
 reg.route('review',r=>'review:'+r);reg.route('practice',r=>'practice:'+r);reg.action('practice:answer',id=>events.push(id));
 reg.before(()=>events.push('before'));reg.after(()=>events.push('after'));reg.runBefore('practice');reg.dispatch('practice:answer','fixture');reg.runAfter('practice');

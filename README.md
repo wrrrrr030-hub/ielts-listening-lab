@@ -57,13 +57,13 @@ Listening Lab connects wrong answers, transcript evidence, paraphrases, distract
 
 ```sh
 python3 -m http.server 8766
-node architecture-test.cjs
-node feature-contract-test.cjs
-node test.js
-node acceptance-test.cjs
-node ai-test.cjs
-node render-test.cjs
-node performance-test.cjs
+node tests/architecture-test.cjs
+node tests/feature-contract-test.cjs
+node tests/test.js
+node tests/acceptance-test.cjs
+node tests/ai-test.cjs
+node tests/render-test.cjs
+node tests/performance-test.cjs
 ```
 
 访问 http://localhost:8766 。浏览器回归见 [QA workflow](.github/workflows/qa.yml)：开发依赖 Playwright Chromium，隔离合成数据，包含主链路、AI 导入、两个主题、响应式及旧新运行时升级兼容检查。真实手机 Safari/Chrome、实际用户迁移和完整 PRD 量化验收仍须独立验证。详见历史验收记录。
