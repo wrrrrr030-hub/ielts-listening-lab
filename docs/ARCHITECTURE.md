@@ -59,3 +59,6 @@ src/shared/feature-registry.js owns unique route/action registration and before/
 
 ## Release compatibility
 The exact previous app-v2.1.js and style-v2.1.css blobs are retained solely for old cached HTML during the rollout. The current index never loads them: make all future changes in src/ and styles/. CI runs a synthetic same-origin previous-runtime/current-runtime transition, checking that an unfinished review survives and a stale tab cannot overwrite newer work. The fixture HTML is the previous public app shell, not learning data.
+
+## Repository layout and compatibility exceptions
+Source modules, styles, docs and tests use `src/`, `styles/`, `docs/` and `tests/`. GitHub Pages currently publishes the main root. The root-level `engine-v2.js`, `ai-import.js`, `app-v2.1.js`, `style-v2.1.css` and `core.js` are intentionally retained at their existing URLs for old clients and compatibility. They are not duplicate dead files. Do not relocate them without a separately verified release artifact retaining these URLs.

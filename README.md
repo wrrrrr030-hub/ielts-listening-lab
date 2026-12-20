@@ -50,7 +50,7 @@ Listening Lab connects wrong answers, transcript evidence, paraphrases, distract
 - Feature registry for action/route ownership; AI schema and prompt generated from the same source.
 - LocalStorage domain engine, revision checks, explicit legacy migration preview and validated backups.
 
-[Architecture](ARCHITECTURE.md) · [Changelog](CHANGELOG.md) · [Maintenance rules](AGENTS.md) · [Detailed previous acceptance record](https://github.com/wrrrrr030-hub/ielts-listening-lab/blob/315356ebc374cb29f85ebd1f2bac90538d40674e/README.md)
+[Architecture](docs/ARCHITECTURE.md) · [Changelog](docs/CHANGELOG.md) · [Maintenance rules](AGENTS.md) · [Detailed previous acceptance record](https://github.com/wrrrrr030-hub/ielts-listening-lab/blob/315356ebc374cb29f85ebd1f2bac90538d40674e/README.md)
 
 <details>
 <summary><strong>Local development & testing · 本地开发与测试</strong></summary>
