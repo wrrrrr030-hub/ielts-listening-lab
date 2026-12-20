@@ -36,15 +36,15 @@ The 52 original switch actions now register in their owner modules. Duplicate ac
 
 Run:
 ```sh
-node architecture-test.cjs
-node test.js
-node acceptance-test.cjs
-node ai-test.cjs
-node render-test.cjs
-node performance-test.cjs
+node tests/architecture-test.cjs
+node tests/test.js
+node tests/acceptance-test.cjs
+node tests/ai-test.cjs
+node tests/render-test.cjs
+node tests/performance-test.cjs
 python3 -m http.server 8766
 # second shell with Playwright Chromium installed:
-node browser-test.cjs
+node tests/browser-test.cjs
 ```
 
 Initial local checks: 12 core, 25 domain, 10 AI-import, 8 template routes, action ownership and stylesheet-path checks all pass. Synthetic schema performance check completed; not a real UI benchmark. Browser execution attempted locally but Chromium executable unavailable; PR CI and actual device acceptance still required. No production merge/deployment, no real data accessed. Maintain existing backup before deployment; do not submit backups to GitHub.
@@ -55,7 +55,7 @@ Initial local checks: 12 core, 25 domain, 10 AI-import, 8 template routes, actio
 3. Test on real desktop/mobile Safari/Chrome with a synthetic copy before release. No functional redesign during structural refactoring.
 
 ## Second-stage feature contracts
-src/shared/feature-registry.js owns unique route/action registration and before/after render lifecycle hooks. Feature files register their own renderers and lifecycle; router.js only orchestrates. Existing shared UI and engine-v2.js remain authoritative. Run node feature-contract-test.cjs for isolated registries and shared component tests without storage/DOM, alongside all prior QA. Classic shared state remains for compatibility; this is incremental isolation, not a database or schema rewrite.
+src/shared/feature-registry.js owns unique route/action registration and before/after render lifecycle hooks. Feature files register their own renderers and lifecycle; router.js only orchestrates. Existing shared UI and engine-v2.js remain authoritative. Run node tests/feature-contract-test.cjs for isolated registries and shared component tests without storage/DOM, alongside all prior QA. Classic shared state remains for compatibility; this is incremental isolation, not a database or schema rewrite.
 
 ## Release compatibility
 The exact previous app-v2.1.js and style-v2.1.css blobs are retained solely for old cached HTML during the rollout. The current index never loads them: make all future changes in src/ and styles/. CI runs a synthetic same-origin previous-runtime/current-runtime transition, checking that an unfinished review survives and a stale tab cannot overwrite newer work. The fixture HTML is the previous public app shell, not learning data.

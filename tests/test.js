@@ -1,4 +1,4 @@
-'use strict';const L=require('./engine-v2.js'),assert=require('node:assert/strict');let n=0;function test(name,fn){fn();n++;console.log('PASS',name)}
+'use strict';const L=require('../engine-v2.js'),assert=require('node:assert/strict');let n=0;function test(name,fn){fn();n++;console.log('PASS',name)}
 const q={stem:'Where is the meeting?',myAnswer:'hall',correctAnswer:'room',section:'p1',questionType:'填空',options:[],sourceBook:'Synthetic test',questionNo:'1'};
 test('empty schema',()=>L.validate(L.empty()));
 let s=L.empty(),x;test('capture without cause',()=>{x=L.capture(s,q);assert.equal(L.review(s,x.id).status,'待复盘');L.validate(s)});

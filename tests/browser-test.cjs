@@ -20,7 +20,7 @@ await p.getByRole('button',{name:'获取 AI 提示词'}).click();
 assert((await p.locator('#ai-prompt-text').inputValue()).includes('ielts-listening-lab.ai-review'));
 const promptDownload=p.waitForEvent('download');await p.getByRole('button',{name:'下载提示词 TXT'}).click();assert((await promptDownload).suggestedFilename().endsWith('.txt'));
 await p.getByRole('button',{name:'已有 JSON，前往导入'}).click();
-const packet=require('./ai-import.js').example;
+const packet=require('../ai-import.js').example;
 await p.locator('[name=aiJson]').fill(JSON.stringify(packet));await p.getByRole('button',{name:'校验并预览'}).click();
 await p.getByRole('button',{name:'导入选中错题'}).click();await p.getByRole('heading',{name:'五步复盘'}).waitFor();
 assert.equal(await p.locator('[name=mainError]').inputValue(),'');await p.locator('[name=mainError]').selectOption('干扰项挖坑');
