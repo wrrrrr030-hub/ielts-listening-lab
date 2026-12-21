@@ -1,4 +1,12 @@
 # Changelog
+
+## V3.0 preview · Follow the Flow (P0)
+- Added a full listening archive with ordered transcript segments, information-flow map and logic-signal highlights.
+- Added per-question answer windows, transcript segment navigation, option-by-option semantic matches and distractor evidence.
+- Added one-click user-confirmed error marking; the five-step workspace remains optional.
+- Introduced AI review protocol v2 with strict evidence validation and retained v1 import compatibility.
+- Preserved the V2 local data schema, storage keys, backup behavior and legacy root assets. Isolated branch only; not merged or published.
+
 ## 2.0.0-alpha.1 — 2026-12-19
 - New unified editorial learning studio shell, light/dark/system tokens, responsive navigation and shared components.
 - Added review workspace, session capture, semantic relations, distractor cases, sound points, unified practice and evidence-based statistics.
