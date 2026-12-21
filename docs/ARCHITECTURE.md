@@ -8,8 +8,8 @@ Baseline: 83d9ec15bec05c00afe041204c16547777d7f7e5. This branch changes organiza
 |---|---|
 | Dashboard and today's plan UI | src/features/today.js |
 | Wrong-question list, capture form, five-step review, draft, history sessions | src/features/review.js |
-| AI prompt dialog, JSON preview/import, confirm/ignore candidates | src/features/ai-intake.js |
-| AI schema/prompt/validation (single source of truth) | ai-import.js |
+| AI prompt dialog, JSON preview/import, confirm/ignore candidates | src/features/ai-intake.js |\n| Full transcript, information flow, question evidence links and one-click error marking | src/features/flow.js |
+| AI schema/prompt/validation (single source of truth; v1 compatibility + v2 archive) | ai-import.js |
 | Paraphrase, distractors, sound knowledge and links | src/features/knowledge.js |
 | Training sessions, focus view, feedback, results | src/features/practice.js |
 | Ability insights | src/features/insights.js |
@@ -54,7 +54,7 @@ Initial local checks: 12 core, 25 domain, 10 AI-import, 8 template routes, actio
 2. Convert legacy shared globals to explicit feature context/interfaces, one feature at a time; route registration and CSS ownership can be made stricter after UI regression checks.
 3. Test on real desktop/mobile Safari/Chrome with a synthetic copy before release. No functional redesign during structural refactoring.
 
-## Second-stage feature contracts
+## V3 Follow the Flow preview (isolated branch)\n\nThe `feat/v3-follow-the-flow-p0` branch adds a flow-first question detail view. AI protocol v2 stores a complete transcript archive once in its review session, with ordered transcript segments, information-flow nodes and logic signals. Each imported question retains segment IDs, answer-window context, option-by-option semantic matches and distractor evidence in its review proposal. Protocol v1 remains importable. The five-step workspace remains available as optional deep review; it is no longer the default after AI import. Quick error marking writes only the user's selected main cause through the repository transaction API. No learning-data schema or storage key change is made. This branch is a preview only and must not be merged or published until browser, regression and user acceptance checks pass.\n\n## Second-stage feature contracts
 src/shared/feature-registry.js owns unique route/action registration and before/after render lifecycle hooks. Feature files register their own renderers and lifecycle; router.js only orchestrates. Existing shared UI and engine-v2.js remain authoritative. Run node tests/feature-contract-test.cjs for isolated registries and shared component tests without storage/DOM, alongside all prior QA. Classic shared state remains for compatibility; this is incremental isolation, not a database or schema rewrite.
 
 ## Release compatibility
