@@ -13,7 +13,7 @@ answerEvidence 必须含 segmentIds（答案证据所在段）、answerWindow（
 重点：识别深层语义转换，不限词面相似，包括反义转正（less nervous → more confident）、否定转肯定、程度变化、词性转换、抽象具体、因果/让步/转折、概括与具体。解释转换在当前语境中为什么成立；不能把近义词机械等同。若两个表达不严格等价，明确说明语境推论及置信度。
 选项逐一核对主语、动作、对象、程度、时间、否定、因果。多选题必须逐个判定全部选项，再确认正确答案数量。
 所有 audioText、answerSentence、transcriptExcerpt、signal、segment.text、distractor evidenceText 必须是用户提供原文的逐字片段；不能拼接或润色成原文。缺少依据时留空并写 uncertainties。cue/optionText 必须来自真实题干或选项。
-relations 只记录有充分语境依据的关系；relationType 可用：${relationTypes.join('、')}。traps 的错误证据和正确证据均需逐字引用。sounds 只能标潜在卡点，需重听验证，不代表完成了原音训练。
+relations 只记录有充分语境依据的关系；relationType 可用：${relationTypes.join('、')}。traps category 必须从以下枚举选择：${L.categories.join('、')}；错误证据和正确证据均需逐字引用。sounds 只能标潜在卡点，需重听验证，不代表完成了原音训练。
 suggestedMainError / suggestedSubError 仅为建议，不是用户已确认事实。禁止生成 ID、学习记录、掌握度、日期、复测记录、HTML 或数据库字段。未知信息留空，不得猜答案、来源、题号或原文。缺少材料放 unresolved。
 结构示例（仅展示字段结构，必须根据我提供的材料重新生成）：
 ${JSON.stringify(example,null,2)}
