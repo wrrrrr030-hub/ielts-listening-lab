@@ -1,7 +1,7 @@
 name: Listening Lab QA
 on:
   push:
-    branches: [v2-prd-v1.1, main]
+    branches: [v2-prd-v1.1, main, feat/v3-follow-the-flow-p0]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -39,5 +39,5 @@ jobs:
         if: always()
         with:
           name: qa-screenshots
-          path: /tmp/lab-v2-*.png
+          path: /tmp/lab-*.png
           if-no-files-found: ignore
