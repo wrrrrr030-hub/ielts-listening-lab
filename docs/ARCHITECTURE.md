@@ -26,7 +26,7 @@ Baseline: 83d9ec15bec05c00afe041204c16547777d7f7e5. This branch changes organiza
 | Existing visual refinements | styles/refinements.css |
 | AI intake feature styling | styles/ai-intake.css |
 
-The 52 original switch actions now register in their owner modules. Duplicate action IDs fail at startup. Template helpers and database access remain common to avoid needless duplication. The app still uses shared script-level symbols and centralized route rendering, intentionally as a transitional compatibility layer. This is not full ES-module isolation; cross-feature functions may be called by contract. No change to engine-v2.js, ai-import.js or core.js. CSS extracted in the original cascade order.
+The 53 registered actions now live in their owner modules. Duplicate action IDs fail at startup. Template helpers and database access remain common to avoid needless duplication. The app still uses shared script-level symbols and centralized route rendering, intentionally as a transitional compatibility layer. This is not full ES-module isolation; cross-feature functions may be called by contract. The domain engine and legacy core remain unchanged; ai-import.js is extended with a v2 archive protocol and v1 compatibility. CSS extracted in the original cascade order.
 
 ## Dependency direction and change policy
 
