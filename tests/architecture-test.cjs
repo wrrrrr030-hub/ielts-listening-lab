@@ -10,8 +10,8 @@ for(const file of scripts.filter(x=>x.startsWith('src/'))){
  const content=read(file);
  for(const m of content.matchAll(/^"([^"]+)": id =>/gm)){assert(!owners.has(m[1]),'Duplicate action '+m[1]);owners.set(m[1],file)}
 }
-assert.equal(owners.size,53);
-for(const [id,file] of Object.entries({'ai-import':'src/features/ai-intake.js','complete':'src/features/review.js','advance':'src/features/practice.js','export':'src/features/settings.js','new-trap':'src/features/knowledge.js','flow-mark-error':'src/features/flow.js'}))assert.equal(owners.get(id),file);
+assert.equal(owners.size,54);
+for(const [id,file] of Object.entries({'ai-import':'src/features/ai-intake.js','complete':'src/features/review.js','advance':'src/features/practice.js','export':'src/features/settings.js','new-trap':'src/features/knowledge.js','flow-mark-error':'src/features/flow.js','flow-jump':'src/features/flow.js'}))assert.equal(owners.get(id),file);
 for(const m of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g))assert(fs.existsSync(path.join(__dirname,'..',m[1])));
 console.log('PASS module load order, unique action ownership, feature boundaries, stylesheet paths');
 const hashBlob=p=>{const b=fs.readFileSync(path.join(__dirname,'..',p));return require('node:crypto').createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')};

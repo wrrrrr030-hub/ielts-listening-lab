@@ -26,9 +26,9 @@ await p.getByRole('button',{name:'导入选中错题'}).click();await p.getByRol
 await p.screenshot({path:'/tmp/lab-v3-follow-the-flow.png'});
 await p.getByRole('heading',{name:'信息流地图'}).waitFor();await p.getByRole('heading',{name:'整篇听力档案'}).waitFor();await p.getByRole('heading',{name:'选项与原文语义匹配'}).waitFor();await p.getByRole('heading',{name:'一键错因标记'}).waitFor();
 assert(await p.getByText('less nervous',{exact:false}).first().isVisible());
-await p.locator('.flow-chip').first().click();await p.locator('.flow-segment.selected').waitFor();
+await p.locator('.flow-chip').last().click();await p.locator('.flow-segment.selected').waitFor();assert(await p.locator('.flow-segment.selected').getByText('SEGMENT 02').isVisible());await p.getByRole('button',{name:'语义分析',exact:true}).click();assert(await p.locator('#flow-semantic').isVisible());
 await p.setViewportSize({width:390,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'flow view mobile overflow');await p.screenshot({path:'/tmp/lab-v3-follow-the-flow-mobile.png'});await p.setViewportSize({width:1440,height:900});
-await p.getByRole('button',{name:'同义替换未识别'}).click();assert(await p.getByText('当前主错因：同义替换未识别').isVisible());
+await p.getByRole('button',{name:'同义替换未识别'}).click();assert.equal(await p.getByRole('button',{name:'同义替换未识别'}).getAttribute('aria-pressed'),'true');assert((await p.locator('.flow-current-error').innerText()).includes('同义替换未识别'));await p.reload();assert.equal(await p.getByRole('button',{name:'同义替换未识别'}).getAttribute('aria-pressed'),'true');
 await p.locator('.flow-question-link').first().click();await p.getByRole('heading',{name:'Follow the Flow'}).waitFor();
 
 await p.goto('http://localhost:8766/#/today');await p.getByRole('button',{name:'＋ 导入错题',exact:true}).first().click();await p.getByRole('button',{name:'导入 JSON 文件'}).click();

@@ -1,6 +1,10 @@
 # Changelog
 
 ## V3.0 preview · Follow the Flow (P0)
+- Fixed truncated answer-window markup, making all option-level semantic matches, distractors and quick error marking visible.
+- Added section shortcuts, segment scrolling, active error indication and mobile-first evidence ordering.
+- Isolated AI archive imports from active manual review sessions; accept BOM and multi-line transcripts while checking exact segment evidence.
+- Added synthetic regression tests covering these cases. Local non-browser suites pass; browser CI remains the release gate.
 - Added a full listening archive with ordered transcript segments, information-flow map and logic-signal highlights.
 - Added per-question answer windows, transcript segment navigation, option-by-option semantic matches and distractor evidence.
 - Added one-click user-confirmed error marking; the five-step workspace remains optional.

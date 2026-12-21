@@ -4,3 +4,15 @@
 @media(max-width:600px){.flow-header{padding:16px}.flow-header h2{font-size:19px}.flow-block,.flow-side-card{padding:14px}.flow-map,.flow-side{grid-template-columns:1fr}.flow-section-title{align-items:flex-start;flex-direction:column}.flow-legend{font-size:9px}.flow-segment{padding:11px}.flow-segment p{font-size:13px}}
 
 .ai-archive-preview{border:1px solid var(--border);background:var(--surface-raised);border-radius:11px;padding:14px;margin:12px 0}.ai-archive-preview p{font-size:12px;color:var(--muted);margin:6px 0}.ai-archive-preview details{margin-top:8px}.ai-archive-preview summary{cursor:pointer;font-size:12px;color:var(--brand)}.ai-archive-preview pre{white-space:pre-wrap;max-height:260px;overflow:auto;font:12px/1.6 ui-monospace,monospace;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px}
+
+/* Keep the learning task in focus, with direct access to each section. */
+.flow-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+.flow-shortcuts button{font-size:12px;min-height:38px;padding:7px 13px;border-radius:9px;color:var(--text);background:var(--surface);border:1px solid var(--border)}
+.flow-shortcuts button:hover,.flow-error-choice.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.flow-error-choice.active{font-weight:700}
+.flow-secondary{margin-top:20px}
+.flow-panel [id^="flow-"]{scroll-margin-top:90px;overflow-wrap:anywhere}
+.flow-semantic .split{align-items:flex-start;gap:8px}
+.flow-semantic .flow-tag{flex:none}
+.flow-node-index{width:auto;min-width:27px;padding:0 5px;max-width:90px;overflow-wrap:anywhere}
+@media(max-width:600px){.flow-layout{display:flex;flex-direction:column}.flow-main,.flow-side{display:contents}.flow-map-block{order:0}.flow-side-card{order:1}.flow-transcript-block{order:2}.flow-layout>*,.flow-block,.flow-side-card{width:100%;box-sizing:border-box}.flow-shortcuts button{flex:1;white-space:nowrap}.flow-error-actions button{min-height:44px}}
