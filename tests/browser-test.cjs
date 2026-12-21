@@ -27,7 +27,7 @@ await p.screenshot({path:'/tmp/lab-v3-follow-the-flow.png'});
 await p.getByRole('heading',{name:'信息流地图'}).waitFor();await p.getByRole('heading',{name:'整篇听力档案'}).waitFor();await p.getByRole('heading',{name:'选项与原文语义匹配'}).waitFor();await p.getByRole('heading',{name:'一键错因标记'}).waitFor();
 assert(await p.getByText('less nervous',{exact:false}).first().isVisible());
 await p.locator('.flow-chip').first().click();await p.locator('.flow-segment.selected').waitFor();
-await p.setViewportSize({width:390,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'flow view mobile overflow');await p.screenshot({path:'/tmp/lab-v3-follow-the-flow-mobile.png');await p.setViewportSize({width:1440,height:900});
+await p.setViewportSize({width:390,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'flow view mobile overflow');await p.screenshot({path:'/tmp/lab-v3-follow-the-flow-mobile.png'});await p.setViewportSize({width:1440,height:900});
 await p.getByRole('button',{name:'同义替换未识别'}).click();assert(await p.getByText('当前主错因：同义替换未识别').isVisible());
 await p.locator('.flow-question-link').first().click();await p.getByRole('heading',{name:'Follow the Flow'}).waitFor();
 
