@@ -39,5 +39,5 @@ jobs:
         if: always()
         with:
           name: qa-screenshots
-          path: /tmp/lab-v2-*.png
+          path: /tmp/lab-*.png
           if-no-files-found: ignore
