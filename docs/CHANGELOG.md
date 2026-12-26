@@ -1,15 +1,17 @@
 # Changelog
 
-## V3.0 preview · Follow the Flow (P0)
+## V3.0 · Follow the Flow (P0) — 2026-12-21
+
+V3 merged into main and deployed successfully at `fa1da0f`: [QA](https://github.com/wrrrrr030-hub/ielts-listening-lab/actions/runs/50773293077) · [Pages](https://github.com/wrrrrr030-hub/ielts-listening-lab/actions/runs/50773291579). The app still displays a Preview label. The entries below describe the originally isolated development work; actual device/user acceptance remains independently gated.
 - Fixed truncated answer-window markup, making all option-level semantic matches, distractors and quick error marking visible.
 - Added section shortcuts, segment scrolling, active error indication and mobile-first evidence ordering.
 - Isolated AI archive imports from active manual review sessions; accept BOM and multi-line transcripts while checking exact segment evidence.
-- Added synthetic regression tests covering these cases. Local non-browser suites pass; browser CI remains the release gate.
+- Added synthetic regression tests covering these cases. Local non-browser suites passed during the development phase; main QA subsequently passed as noted above.
 - Added a full listening archive with ordered transcript segments, information-flow map and logic-signal highlights.
 - Added per-question answer windows, transcript segment navigation, option-by-option semantic matches and distractor evidence.
 - Added one-click user-confirmed error marking; the five-step workspace remains optional.
 - Introduced AI review protocol v2 with strict evidence validation and retained v1 import compatibility.
-- Preserved the V2 local data schema, storage keys, backup behavior and legacy root assets. Isolated branch only; not merged or published.
+- Preserved the V2 local data schema, storage keys, backup behavior and legacy root assets. Initially developed in an isolated branch; subsequently merged and published as noted above.
 
 ## 2.0.0-alpha.1 — 2026-12-19
 - New unified editorial learning studio shell, light/dark/system tokens, responsive navigation and shared components.
